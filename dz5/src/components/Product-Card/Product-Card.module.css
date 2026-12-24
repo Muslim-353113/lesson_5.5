@@ -1,0 +1,153 @@
+.card {
+  position: relative;
+  width: 260px;
+  background: linear-gradient(160deg, #1a1410 0%, #0d0a08 100%);
+  border: 2px solid #3d2a1a;
+  border-radius: 2px;
+  overflow: hidden;
+  color: #e8dcc0;
+  cursor: pointer;
+
+  box-shadow:
+    inset 0 0 0 1px rgba(212, 175, 55, 0.08),
+    0 4px 20px rgba(0, 0, 0, 0.7);
+
+  transition:
+    transform 0.3s ease,
+    border-color 0.3s ease,
+    box-shadow 0.3s ease;
+}
+
+.card::before {
+  content: '';
+  position: absolute;
+  top: 0;
+  left: 0;
+  right: 0;
+  height: 2px;
+  background: linear-gradient(
+    90deg,
+    transparent,
+    #d4af37,
+    #ff6b35,
+    #d4af37,
+    transparent
+  );
+  opacity: 0.7;
+  z-index: 3;
+  animation: bladeGlow 3s ease-in-out infinite;
+}
+
+@keyframes bladeGlow {
+  0%, 100% { opacity: 0.4; }
+  50%      { opacity: 1;   }
+}
+
+.card::after {
+  content: '刃';
+  position: absolute;
+  top: 10px;
+  right: 12px;
+  font-size: 16px;
+  font-weight: 700;
+  color: rgba(212, 175, 55, 0.35);
+  text-shadow: 0 0 10px rgba(212, 175, 55, 0.5);
+  z-index: 3;
+  pointer-events: none;
+  transition: all 0.3s ease;
+}
+
+.card:hover {
+  border-color: #d4af37;
+  transform: translateY(-6px);
+  box-shadow:
+    inset 0 0 0 1px rgba(255, 107, 53, 0.3),
+    0 0 30px rgba(255, 107, 53, 0.35),
+    0 12px 40px rgba(0, 0, 0, 0.9);
+}
+
+.card:hover::after {
+  color: #ff6b35;
+  text-shadow:
+    0 0 16px #ff6b35,
+    0 0 24px rgba(255, 107, 53, 0.6);
+  transform: scale(1.3) rotate(-5deg);
+}
+
+.cover {
+  position: relative;
+  width: 100%;
+  aspect-ratio: 4 / 3;
+  overflow: hidden;
+  background: #000;
+  border-bottom: 1px solid rgba(212, 175, 55, 0.2);
+}
+
+.cover img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  display: block;
+  filter: brightness(0.85) contrast(1.15) saturate(0.9);
+  transition: transform 0.5s ease, filter 0.3s ease;
+}
+
+.card:hover .cover img {
+  transform: scale(1.1);
+  filter: brightness(1.05) contrast(1.25) saturate(1.1);
+}
+
+.cover::after {
+  content: '';
+  position: absolute;
+  inset: 0;
+  background: radial-gradient(
+    circle at 50% 50%,
+    transparent 40%,
+    rgba(0, 0, 0, 0.75) 100%
+  );
+  pointer-events: none;
+  transition: opacity 0.3s ease;
+}
+
+.card:hover .cover::after {
+  opacity: 0.55;
+}
+
+.card :global(.ant-card-body) {
+  padding: 16px 16px 20px;
+  background: transparent;
+}
+
+.card :global(.ant-card-meta-title) {
+  color: #f5e6c8 !important;
+  font-size: 16px !important;
+  font-weight: 700 !important;
+  letter-spacing: 0.6px;
+  text-transform: uppercase;
+  text-shadow: 0 0 12px rgba(212, 175, 55, 0.25);
+  overflow: visible !important;
+  white-space: normal !important;
+  margin-bottom: 6px !important;
+}
+
+.card :global(.ant-card-meta-description) {
+  color: #8a7a68 !important;
+  font-size: 13px !important;
+  line-height: 1.5 !important;
+}
+
+.card :global(.ant-card-loading-content) {
+  background: linear-gradient(145deg, #1a1410, #0d0a08);
+}
+
+.card :global(.ant-skeleton-content .ant-skeleton-title),
+.card :global(.ant-skeleton-content .ant-skeleton-paragraph > li) {
+  background: linear-gradient(
+    90deg,
+    rgba(212, 175, 55, 0.06) 25%,
+    rgba(212, 175, 55, 0.18) 37%,
+    rgba(212, 175, 55, 0.06) 63%
+  );
+  background-size: 400% 100%;
+}
