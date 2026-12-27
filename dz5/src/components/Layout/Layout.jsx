@@ -3,6 +3,7 @@ import { Breadcrumb, Layout, theme } from 'antd'
 import { AppHeader } from '../Header/Header.jsx'
 import { routeConfig } from '../../config/route-config.js'
 import styles from './Layout.module.css'
+import { AppFilters } from '../AppFilters/AppFilters.jsx'
 
 const { Content, Footer } = Layout
 
@@ -43,6 +44,7 @@ export function AppLayout() {
             items={breadcrumbItems}
             className={styles.breadcrumb}
           />
+          <AppFilters/>
         </div>
 
         <div

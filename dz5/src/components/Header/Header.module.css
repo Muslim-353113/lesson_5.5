@@ -1,7 +1,3 @@
-/* ═══════════════════════════════════════
-   HEADER — SHADOW FIGHT 2 STYLE
-   ═══════════════════════════════════════ */
-
 .header {
   position: sticky;
   top: 0;
@@ -12,20 +8,16 @@
   height: 64px !important;
   padding: 0 32px !important;
 
-  /* Тёмное дерево/доспех */
   background:
     linear-gradient(180deg, #1a1410 0%, #0d0a08 100%) !important;
 
-  /* Золотая полоса-лезвие снизу */
   border-bottom: 2px solid #3d2a1a;
 
-  /* Внутренняя подсветка + тень под шапкой */
   box-shadow:
     inset 0 -1px 0 rgba(212, 175, 55, 0.35),
     0 4px 24px rgba(0, 0, 0, 0.8);
 }
 
-/* Тонкое пульсирующее свечение по низу шапки */
 .header::after {
   content: '';
   position: absolute;
@@ -51,7 +43,6 @@
   50%      { opacity: 1;   }
 }
 
-/* ═══════════════ ЛОГОТИП ═══════════════ */
 .logo {
   display: flex;
   align-items: center;
@@ -93,9 +84,6 @@
   white-space: nowrap;
 }
 
-/* ═══════════════ МЕНЮ ═══════════════ */
-
-/* Все пункты меню */
 .menu :global(.ant-menu-item) {
   color: #b8a88f !important;
   font-size: 14px !important;
@@ -107,14 +95,12 @@
   border-bottom: none !important;
 }
 
-/* Hover */
 .menu :global(.ant-menu-item:hover) {
   color: #d4af37 !important;
   text-shadow: 0 0 12px rgba(212, 175, 55, 0.6);
   background: transparent !important;
 }
 
-/* Hover — золотая полоса снизу */
 .menu :global(.ant-menu-item::after) {
   border-bottom: none !important;
   content: '';
@@ -134,7 +120,6 @@
   border-bottom: none !important;
 }
 
-/* ═══ АКТИВНЫЙ ПУНКТ ═══ */
 .menu :global(.ant-menu-item-selected) {
   color: #ff6b35 !important;
   background: transparent !important;
@@ -154,7 +139,6 @@
   border-bottom: none !important;
 }
 
-/* Убираем стандартные синие маркеры antd */
 .menu :global(.ant-menu-item::before) {
   display: none !important;
 }

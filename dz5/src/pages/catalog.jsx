@@ -6,7 +6,7 @@ export function Catalog () {
     return (
         <>
             <h1>Catalog</h1>
-            <div>
+            <div style={{display: 'flex', flexWrap: 'wrap', gap: 20 }}>
                 {products?.map((item) => (
                     <ProductCard loading={isLoading}{...item}/>
                 ))}
