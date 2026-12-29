@@ -2,13 +2,8 @@ import { Button, Checkbox, Form, Input } from 'antd'
 import { Link } from 'react-router-dom'
 
 export function RegisterForm() {
-    const onFinish = (values) => {
-        console.log('Success:', values)
-    }
+    const {handleRegister, isPending } = useRegisterMutation()
 
-    const onFinishFailed = (errorInfo) => {
-        console.log('Failed:', errorInfo)
-    }
 
     return (
         <Form
@@ -17,7 +12,7 @@ export function RegisterForm() {
             wrapperCol={{ span: 16 }}
             style={{ maxWidth: 600 }}
             initialValues={{ remember: true }}
-            onFinish={onFinish}
+            onFinish={handleRegister}
             onFinishFailed={onFinishFailed}
             autoComplete="off"
         >
@@ -58,7 +53,7 @@ export function RegisterForm() {
             </Form.Item>
 
             <Form.Item label={null}>
-                <Button type="primary" htmlType="submit">
+                <Button type="primary" htmlType="submit" disabled={isPending}>
                     Register
                 </Button>
             </Form.Item>

@@ -151,3 +151,55 @@
   );
   background-size: 400% 100%;
 }
+
+.favoriteBtn {
+  position: absolute;
+  top: 12px;
+  right: 12px;
+  z-index: 4;
+
+  width: 40px;
+  height: 40px;
+  border-radius: 50%;
+  border: 1px solid rgba(212, 175, 55, 0.4);
+  background: rgba(13, 10, 8, 0.75);
+  backdrop-filter: blur(6px);
+
+  color: #b8a88f;
+  font-size: 18px;
+
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  cursor: pointer;
+
+  transition: all 0.2s ease;
+  box-shadow: 0 4px 14px rgba(0, 0, 0, 0.6);
+}
+
+.favoriteBtn:hover {
+  color: #ff6b35;
+  border-color: #ff6b35;
+  transform: scale(1.1);
+  box-shadow: 0 0 18px rgba(255, 107, 53, 0.6);
+}
+
+.favoriteBtn:active {
+  transform: scale(0.95);
+}
+
+/* Активное состояние — сердце "горит" */
+.favoriteActive {
+  color: #ff3355;
+  border-color: #ff3355;
+  background: rgba(255, 51, 85, 0.15);
+  box-shadow:
+    0 0 16px rgba(255, 51, 85, 0.6),
+    inset 0 0 8px rgba(255, 51, 85, 0.3);
+}
+
+.favoriteActive:hover {
+  color: #ff5566;
+  border-color: #ff5566;
+  box-shadow: 0 0 22px rgba(255, 51, 85, 0.85);
+}
